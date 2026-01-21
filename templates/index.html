@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>🚢 Titanic Survival Prediction</h2>
+        <p>Enter passenger details to predict survival.</p>
+        
+        <form action="/" method="post">
+            <label>Passenger Class:</label>
+            <select name="Pclass" required>
+                <option value="1">1st Class (Upper)</option>
+                <option value="2">2nd Class (Middle)</option>
+                <option value="3">3rd Class (Lower)</option>
+            </select>
+
+            <label>Gender:</label>
+            <select name="Sex" required>
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+            </select>
+
+            <label>Age:</label>
+            <input type="number" name="Age" step="0.5" required placeholder="e.g. 29">
+
+            <label>Ticket Fare (£):</label>
+            <input type="number" name="Fare" step="0.01" required placeholder="e.g. 50.00">
+
+            <label>Port of Embarkation:</label>
+            <select name="Embarked" required>
+                <option value="0">Cherbourg (C)</option>
+                <option value="1">Queenstown (Q)</option>
+                <option value="2">Southampton (S)</option>
+            </select>
+
+            <button type="submit">Predict Survival</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {% if prediction_text == 'SURVIVED' %}survived{% else %}died{% endif %}">
+            <h3>Prediction: {{ prediction_text }}</h3>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
